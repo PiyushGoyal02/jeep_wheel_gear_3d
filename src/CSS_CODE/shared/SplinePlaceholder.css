@@ -1,0 +1,125 @@
+/* ============================================================
+   SplinePlaceholder — wheel.gear
+   ============================================================ */
+
+.sp-placeholder {
+  position: relative;
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px dashed var(--border-amber);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  transition:
+    border-color 0.3s var(--ease-smooth),
+    box-shadow 0.3s var(--ease-smooth);
+}
+
+.sp-placeholder:hover {
+  border-style: solid;
+  border-color: var(--accent-amber);
+  box-shadow:
+    0 0 24px var(--accent-amber-glow),
+    inset 0 0 40px rgba(255, 122, 26, 0.04);
+}
+
+/* ── Grid overlay ──────────────────────────────────────────── */
+.sp-placeholder__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* ── Content ───────────────────────────────────────────────── */
+.sp-placeholder__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 32px;
+  text-align: center;
+}
+
+/* ── Icon ──────────────────────────────────────────────────── */
+.sp-placeholder__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.3s var(--ease-smooth);
+}
+
+.sp-placeholder:hover .sp-placeholder__icon {
+  border-color: var(--border-amber);
+}
+
+/* ── Label ─────────────────────────────────────────────────── */
+.sp-placeholder__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--accent-amber);
+  text-transform: uppercase;
+}
+
+/* ── Description ───────────────────────────────────────────── */
+.sp-placeholder__desc {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--text-tertiary);
+  max-width: 260px;
+  line-height: 1.5;
+}
+
+/* ── Status ────────────────────────────────────────────────── */
+.sp-placeholder__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ── Pulsing dot ───────────────────────────────────────────── */
+.sp-placeholder__dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-amber);
+  flex-shrink: 0;
+  animation: sp-dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes sp-dot-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--accent-amber-glow);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.85);
+    box-shadow: 0 0 0 5px transparent;
+  }
+}

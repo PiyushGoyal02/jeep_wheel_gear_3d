@@ -1,0 +1,208 @@
+/* ─── FinalCTA ───────────────────────────────────────────────── */
+.fcta {
+  position: relative;
+  height: 100vh;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+/* Spline background */
+.fcta__spline-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Dark overlay */
+.fcta__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 11, 0.6);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Ambient amber glow */
+.fcta__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-amber-glow) 0%, transparent 70%);
+  filter: blur(120px);
+  opacity: 0.2;
+  z-index: 1;
+  pointer-events: none;
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.15; }
+  50%       { opacity: 0.3;  }
+}
+
+/* Centered content */
+.fcta__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 24px;
+  max-width: 900px;
+  width: 100%;
+}
+
+/* Pre-title */
+.fcta__pretitle {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--accent-amber);
+  margin-bottom: 24px;
+}
+
+/* Main heading */
+.fcta__heading {
+  margin: 0 0 24px;
+  line-height: 0.95;
+}
+
+.fcta__heading--solid,
+.fcta__heading--outline {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(80px, 10vw, 180px);
+  font-weight: 900;
+  letter-spacing: -3px;
+}
+
+.fcta__heading--solid {
+  color: var(--text-primary);
+}
+
+.fcta__heading--outline {
+  -webkit-text-stroke: 2px var(--accent-amber);
+  color: transparent;
+}
+
+/* Subtext */
+.fcta__subtext {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin: 0 0 40px;
+  line-height: 1.5;
+}
+
+/* Buttons row */
+.fcta__buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Base button */
+.fcta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  padding: 18px 40px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.25s var(--ease-smooth),
+              color 0.25s var(--ease-smooth),
+              border-color 0.25s var(--ease-smooth),
+              transform 0.2s var(--ease-smooth);
+  white-space: nowrap;
+}
+
+.fcta__btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Primary: amber fill, black text */
+.fcta__btn--primary {
+  background: var(--accent-amber);
+  color: #000;
+  border: 1px solid var(--accent-amber);
+}
+
+.fcta__btn--primary:hover {
+  background: #ff8f3a;
+  border-color: #ff8f3a;
+}
+
+/* Ghost: transparent, text-primary */
+.fcta__btn--ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.fcta__btn--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+/* WhatsApp: green tint */
+.fcta__btn--whatsapp {
+  background: transparent;
+  color: #25D366;
+  border: 1px solid rgba(37, 211, 102, 0.4);
+}
+
+.fcta__btn--whatsapp:hover {
+  background: rgba(37, 211, 102, 0.1);
+  border-color: rgba(37, 211, 102, 0.7);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .fcta__heading--solid,
+  .fcta__heading--outline {
+    font-size: clamp(60px, 18vw, 100px);
+    letter-spacing: -2px;
+  }
+
+  .fcta__subtext {
+    font-size: 15px;
+  }
+
+  .fcta__btn {
+    padding: 14px 24px;
+    font-size: 12px;
+  }
+
+  .fcta__glow {
+    width: 360px;
+    height: 360px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fcta__buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .fcta__btn {
+    width: 100%;
+    justify-content: center;
+    max-width: 320px;
+  }
+}

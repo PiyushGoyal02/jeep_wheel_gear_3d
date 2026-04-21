@@ -1,0 +1,126 @@
+/* =========================================
+   Accessories — Section 06
+   ========================================= */
+
+.acc {
+  background: var(--bg-primary);
+  padding: var(--section-padding);
+}
+
+.acc__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+/* ── Header ── */
+.acc__header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.acc__section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent-amber);
+  text-transform: uppercase;
+}
+
+.acc__headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 4.5vw, 80px);
+  line-height: 0.95;
+  color: var(--text-primary);
+  white-space: pre-line;
+  margin: 0;
+}
+
+.acc__headline--amber {
+  color: var(--accent-amber);
+}
+
+/* ── Grid ── */
+.acc__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ── Card ── */
+.acc__card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s var(--ease-smooth),
+              box-shadow 0.3s var(--ease-smooth),
+              transform 0.15s ease;
+  will-change: transform;
+}
+
+.acc__card:hover {
+  border-color: var(--accent-amber);
+  box-shadow: 0 20px 60px rgba(255, 122, 26, 0.15);
+}
+
+.acc__card-visual {
+  flex-shrink: 0;
+}
+
+.acc__card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.acc__card-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.acc__card-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+  flex: 1;
+}
+
+.acc__card-price {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--accent-amber);
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .acc__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .acc {
+    padding: 80px 24px;
+  }
+
+  .acc__grid {
+    grid-template-columns: 1fr;
+  }
+}

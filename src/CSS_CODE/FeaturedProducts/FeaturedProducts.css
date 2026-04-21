@@ -1,0 +1,281 @@
+/* ============================================================
+   FeaturedProducts — Pinned Horizontal Scroll Section
+   ============================================================ */
+
+.fp {
+  height: 300vh;
+  background: var(--bg-primary);
+  position: relative;
+}
+
+.fp__container {
+  width: 100%;
+  height: 100%;
+}
+
+/* Sticky inner — this is what gets pinned by GSAP */
+.fp__inner {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Left panel ──────────────────────────────────────────── */
+.fp__left {
+  width: 320px;
+  flex-shrink: 0;
+  padding-left: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+}
+
+.fp__section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-amber);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.fp__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 56px;
+  line-height: 0.9;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.fp__title-accent {
+  color: var(--accent-amber);
+}
+
+.fp__subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 32px;
+  max-width: 240px;
+}
+
+/* Progress */
+.fp__progress-bar {
+  height: 2px;
+  background: var(--border-subtle);
+  border-radius: 1px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.fp__progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--accent-amber);
+  border-radius: 1px;
+  transition: width 0.05s linear;
+}
+
+.fp__progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 1px;
+}
+
+/* ── Right scrolling track ───────────────────────────────── */
+.fp__right {
+  flex: 1;
+  overflow: hidden;
+}
+
+.fp__track {
+  width: 100%;
+  overflow: hidden;
+}
+
+.fp__cards-wrapper {
+  display: flex;
+  gap: 32px;
+  padding: 0 48px;
+  will-change: transform;
+}
+
+/* ── Individual card ─────────────────────────────────────── */
+.fp__card {
+  flex-shrink: 0;
+  width: 480px;
+  height: 580px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 32px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--ease-smooth),
+              border-color 0.4s var(--ease-smooth),
+              box-shadow 0.4s var(--ease-smooth);
+}
+
+.fp__card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-amber);
+  box-shadow: 0 20px 60px rgba(255, 122, 26, 0.15);
+}
+
+/* Tag badge */
+.fp__card-tag {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--accent-amber);
+  color: #000;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+/* Spline area */
+.fp__card-spline {
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Product info */
+.fp__card-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--text-primary);
+  margin: 20px 0 10px;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+}
+
+.fp__card-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.fp__card-price {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--accent-amber);
+  margin: 12px 0 0;
+}
+
+/* CTA row */
+.fp__card-cta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--accent-amber);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: gap 0.3s var(--ease-smooth);
+}
+
+.fp__card:hover .fp__card-cta {
+  gap: 14px;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .fp {
+    height: auto;
+  }
+
+  .fp__inner {
+    position: relative;
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 80px 0 60px;
+    overflow: visible;
+  }
+
+  .fp__left {
+    width: 100%;
+    padding: 0 24px 48px;
+  }
+
+  .fp__title {
+    font-size: 40px;
+  }
+
+  .fp__right {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .fp__right::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fp__cards-wrapper {
+    transform: none !important; /* override GSAP on mobile */
+    padding: 0 24px 24px;
+    flex-wrap: nowrap;
+  }
+
+  .fp__card {
+    width: 320px;
+    height: auto;
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .fp__left {
+    padding: 0 16px 40px;
+  }
+
+  .fp__title {
+    font-size: 36px;
+  }
+
+  .fp__cards-wrapper {
+    padding: 0 16px 16px;
+    gap: 20px;
+  }
+
+  .fp__card {
+    width: 290px;
+  }
+
+  .fp__card-name {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,320 @@
+/* ============================================================
+   SizeSelector — Interactive Wheel Size Section
+   ============================================================ */
+
+.ss {
+  background: var(--bg-secondary);
+  min-height: 100vh;
+}
+
+.ss__container {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  min-height: 100vh;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--section-padding);
+}
+
+/* ── Columns ─────────────────────────────────────────────── */
+.ss__left,
+.ss__right {
+  flex: 1;
+  min-width: 0;
+}
+
+.ss__right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ── Left: copy + controls ───────────────────────────────── */
+.ss__section-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-amber);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.ss__headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(48px, 5vw, 96px);
+  line-height: 0.9;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+
+.ss__headline-accent {
+  color: var(--accent-amber);
+}
+
+.ss__subtext {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 420px;
+  margin-bottom: 32px;
+}
+
+/* ── Size display ────────────────────────────────────────── */
+.ss__size-display {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 24px 0;
+  line-height: 1;
+}
+
+.ss__size-number {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 120px;
+  color: var(--accent-amber);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -4px;
+  line-height: 1;
+}
+
+.ss__size-unit {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 48px;
+  color: var(--accent-amber);
+  opacity: 0.7;
+  align-self: flex-end;
+  padding-bottom: 8px;
+}
+
+/* ── Slider ──────────────────────────────────────────────── */
+.ss__slider-wrap {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.ss__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  margin-bottom: 12px;
+
+  /* Two-tone track via gradient: filled (amber) + unfilled (border-subtle) */
+  background: linear-gradient(
+    to right,
+    var(--accent-amber) 0%,
+    var(--accent-amber) var(--fill-percent),
+    rgba(255, 255, 255, 0.08) var(--fill-percent),
+    rgba(255, 255, 255, 0.08) 100%
+  );
+}
+
+/* Thumb — WebKit */
+.ss__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-amber);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px var(--accent-amber-dim),
+              0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: box-shadow 0.2s var(--ease-smooth),
+              transform 0.2s var(--ease-smooth);
+}
+
+.ss__slider::-webkit-slider-thumb:hover,
+.ss__slider:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px var(--accent-amber-glow),
+              0 2px 12px rgba(0, 0, 0, 0.5);
+  transform: scale(1.15);
+}
+
+/* Thumb — Firefox */
+.ss__slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-amber);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px var(--accent-amber-dim);
+}
+
+.ss__slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Range labels */
+.ss__slider-range {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ss__slider-range span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.ss__slider-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: center;
+  flex: 1;
+}
+
+/* ── Compatibility marquee ───────────────────────────────── */
+.ss__compat {
+  margin-top: 48px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 24px;
+  overflow: hidden;
+}
+
+.ss__compat-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.ss__marquee {
+  overflow: hidden;
+  width: 100%;
+  cursor: default;
+}
+
+.ss__marquee-track {
+  display: flex;
+  white-space: nowrap;
+  gap: 0;
+  animation: scrollMarquee 25s linear infinite;
+  width: max-content;
+}
+
+.ss__marquee:hover .ss__marquee-track {
+  animation-play-state: paused;
+}
+
+.ss__marquee-item {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.ss__marquee-bullet {
+  color: var(--accent-amber);
+  margin: 0 16px;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+@keyframes scrollMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Right column extras ─────────────────────────────────── */
+.ss__price-hint {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.ss__price-value {
+  color: var(--accent-amber);
+  font-weight: 700;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .ss__container {
+    flex-direction: column;
+    gap: 48px;
+    padding: 80px 32px;
+    align-items: flex-start;
+  }
+
+  .ss__left,
+  .ss__right {
+    width: 100%;
+  }
+
+  .ss__right {
+    align-items: flex-start;
+  }
+
+  .ss__headline {
+    font-size: clamp(40px, 8vw, 72px);
+  }
+
+  .ss__size-number {
+    font-size: 96px;
+  }
+
+  .ss__size-unit {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ss__container {
+    padding: 60px 16px;
+    gap: 40px;
+  }
+
+  .ss__headline {
+    font-size: 40px;
+  }
+
+  .ss__size-number {
+    font-size: 80px;
+    letter-spacing: -2px;
+  }
+
+  .ss__size-unit {
+    font-size: 32px;
+  }
+
+  .ss__subtext {
+    font-size: 15px;
+  }
+
+  .ss__compat {
+    margin-top: 32px;
+  }
+}

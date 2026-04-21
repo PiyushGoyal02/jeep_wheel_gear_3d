@@ -1,0 +1,248 @@
+/* ============================================================
+   CamoNet — Sticky Scroll Storytelling Section
+   ============================================================ */
+
+.cn {
+  position: relative;
+  background: var(--bg-primary);
+  height: 500vh;
+}
+
+.cn__inner {
+  display: flex;
+  max-width: 100vw;
+}
+
+/* ── Left sticky Spline panel ────────────────────────────── */
+.cn__left {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 55%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* SplinePlaceholder fills the whole column */
+.cn__left > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Right story column ──────────────────────────────────── */
+.cn__right {
+  width: 45%;
+  padding: 0 48px;
+  flex-shrink: 0;
+}
+
+/* ── Each step ───────────────────────────────────────────── */
+.cn__step {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 0;
+  opacity: 0; /* GSAP controls */
+}
+
+.cn__step-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-amber);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.cn__step-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 4vw, 72px);
+  line-height: 0.9;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  white-space: pre-line;
+  margin: 0 0 24px;
+}
+
+.cn__step-desc {
+  font-size: 18px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 440px;
+}
+
+/* ── Features list ───────────────────────────────────────── */
+.cn__features {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cn__feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.cn__feature-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-amber-dim);
+  border: 1px solid var(--border-amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent-amber);
+}
+
+/* ── Terrain swatches ────────────────────────────────────── */
+.cn__terrain-swatches {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.cn__swatch {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--swatch-color, #888);
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.3s var(--ease-smooth),
+              box-shadow 0.3s var(--ease-smooth),
+              transform 0.3s var(--ease-smooth);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 8px;
+  overflow: hidden;
+}
+
+.cn__swatch:hover {
+  transform: scale(1.08);
+  border-color: rgba(255, 122, 26, 0.5);
+}
+
+.cn__swatch--active {
+  border-color: var(--accent-amber);
+  box-shadow: 0 0 0 4px var(--accent-amber-dim),
+              0 8px 24px var(--accent-amber-glow);
+}
+
+.cn__swatch-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ── Order button ────────────────────────────────────────── */
+.cn__order-btn {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 14px 32px;
+  background: var(--accent-amber);
+  color: #000;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.25s var(--ease-smooth),
+              transform 0.25s var(--ease-smooth),
+              box-shadow 0.25s var(--ease-smooth);
+}
+
+.cn__order-btn:hover {
+  background: #ff8f3a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--accent-amber-glow);
+}
+
+.cn__order-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .cn {
+    height: auto;
+  }
+
+  .cn__inner {
+    flex-direction: column;
+  }
+
+  .cn__left {
+    position: relative;
+    width: 100%;
+    height: 50vh;
+    top: auto;
+  }
+
+  .cn__right {
+    width: 100%;
+    padding: 0 24px;
+  }
+
+  .cn__step {
+    min-height: 80vh;
+    padding: 40px 0;
+  }
+
+  .cn__step-headline {
+    font-size: clamp(36px, 6vw, 56px);
+  }
+
+  .cn__step-desc {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cn__left {
+    height: 40vh;
+  }
+
+  .cn__right {
+    padding: 0 16px;
+  }
+
+  .cn__step {
+    min-height: 70vh;
+    padding: 32px 0;
+  }
+
+  .cn__step-headline {
+    font-size: 36px;
+  }
+
+  .cn__step-desc {
+    font-size: 15px;
+  }
+
+  .cn__swatch {
+    width: 64px;
+    height: 64px;
+  }
+}

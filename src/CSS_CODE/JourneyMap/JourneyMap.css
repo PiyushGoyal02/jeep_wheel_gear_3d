@@ -1,0 +1,135 @@
+/* ─── JourneyMap ─────────────────────────────────────────────── */
+.jm {
+  background: var(--bg-tertiary);
+  padding: var(--section-padding);
+}
+
+.jm__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* Header */
+.jm__header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.jm__tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--accent-amber);
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+.jm__title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.05;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Stats row */
+.jm__stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 56px;
+}
+
+.jm__badge {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-amber);
+  color: var(--accent-amber);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  padding: 12px 24px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+/* Map wrapper */
+.jm__map-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.jm__map {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  /* explicit height hint for browsers */
+  max-height: 600px;
+}
+
+/* India outline */
+.jm__outline {
+  transition: none;
+}
+
+/* Animated delivery route */
+.jm__route {
+  /* stroke-dasharray / stroke-dashoffset set by GSAP */
+  animation: jm-route-scroll 2s linear forwards;
+}
+
+/* City dots */
+.jm__city-dot {
+  /* scale transform-origin handled by GSAP */
+  filter: drop-shadow(0 0 6px var(--accent-amber-glow));
+  animation: jm-dot-pulse 2.5s ease-in-out infinite;
+}
+
+/* Stagger pulse so all dots don't pulse identically */
+.jm__city-group:nth-child(2)  .jm__city-dot { animation-delay: 0.2s; }
+.jm__city-group:nth-child(3)  .jm__city-dot { animation-delay: 0.4s; }
+.jm__city-group:nth-child(4)  .jm__city-dot { animation-delay: 0.6s; }
+.jm__city-group:nth-child(5)  .jm__city-dot { animation-delay: 0.8s; }
+.jm__city-group:nth-child(6)  .jm__city-dot { animation-delay: 1.0s; }
+.jm__city-group:nth-child(7)  .jm__city-dot { animation-delay: 1.2s; }
+.jm__city-group:nth-child(8)  .jm__city-dot { animation-delay: 1.4s; }
+.jm__city-group:nth-child(9)  .jm__city-dot { animation-delay: 1.6s; }
+
+@keyframes jm-dot-pulse {
+  0%, 100% { opacity: 1;   r: 5;  }
+  50%       { opacity: 0.6; r: 6;  }
+}
+
+/* City labels */
+.jm__city-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: var(--text-tertiary);
+  letter-spacing: 0.5px;
+  pointer-events: none;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .jm {
+    padding: 80px 24px;
+  }
+
+  .jm__stats {
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .jm__badge {
+    font-size: 10px;
+    padding: 10px 16px;
+  }
+
+  .jm__map {
+    max-width: 320px;
+  }
+}
