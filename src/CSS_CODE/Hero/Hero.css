@@ -301,6 +301,13 @@
   z-index: 1;
 }
 
+/* Ensure JeepViewer fills the container */
+.hero-3d-container .jeep-viewer,
+.hero-3d-container .jeep-viewer canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
 /* Both model-viewer and Spline fill the container */
 .hero-3d-container model-viewer,
 .hero-3d-container .spline-canvas {

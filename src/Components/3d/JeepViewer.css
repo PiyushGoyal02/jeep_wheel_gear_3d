@@ -1,0 +1,72 @@
+/* ============================================================
+   JeepViewer — R3F canvas wrapper
+   ============================================================ */
+
+.jeep-viewer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* R3F injects a canvas — make sure it fills the wrapper */
+.jeep-viewer canvas {
+  display: block;
+  outline: none !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ── Amber loader shown before canvas activates ── */
+.jeep-viewer__loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(255, 122, 26, 0.5);
+  text-transform: uppercase;
+}
+
+.jeep-viewer__loader::after {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 1px;
+  background: rgba(255, 122, 26, 0.4);
+  margin-left: 8px;
+  animation: jv-line 1.4s ease-in-out infinite;
+}
+
+@keyframes jv-line {
+  0%, 100% { transform: scaleX(0.3); opacity: 0.3; }
+  50%       { transform: scaleX(1);   opacity: 1;   }
+}
+
+/* ── Mobile fallback ── */
+.jeep-viewer--mobile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary, #141519);
+  border: 1px dashed rgba(255, 122, 26, 0.2);
+  border-radius: 8px;
+}
+
+.jeep-viewer__mobile-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px;
+}
+
+.jeep-viewer__mobile-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: rgba(255, 122, 26, 0.5);
+  text-transform: uppercase;
+}

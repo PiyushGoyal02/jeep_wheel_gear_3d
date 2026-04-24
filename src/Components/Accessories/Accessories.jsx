@@ -1,18 +1,23 @@
 import { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import SplinePlaceholder from '../shared/SplinePlaceholder';
+import cupholderImg      from '../../project_images/cupholder.png';
+import antennaImg        from '../../project_images/Antenna Covers.png';
+import doorOrgImg        from '../../project_images/Door Organizers.png';
+import gearKnobImg       from '../../project_images/Tactical Gear Knob.png';
+import pedalImg          from '../../project_images/Pedal Covers.png';
+import keychainImg       from '../../project_images/keychain.png';
 import '../../CSS_CODE/Accessories/Accessories.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ACCESSORIES = [
-  { id: 1, name: 'Cup Holder Pro',      desc: 'Dual mount, fits all bottle sizes',      price: '₹699',   label: 'CUP HOLDER 3D'  },
-  { id: 2, name: 'Antenna Covers',      desc: '4-piece set, matte black finish',        price: '₹299',   label: 'ANTENNA 3D'     },
-  { id: 3, name: 'Door Organizers',     desc: 'Magnetic, water-resistant fabric',       price: '₹899',   label: 'ORGANIZER 3D'   },
-  { id: 4, name: 'Tactical Gear Knob', desc: 'Billet aluminum, 5 finishes',            price: '₹1,299', label: 'GEAR KNOB 3D'   },
-  { id: 5, name: 'Pedal Covers',        desc: 'Anti-slip rubber, universal fit',        price: '₹549',   label: 'PEDALS 3D'      },
-  { id: 6, name: 'Keychain Set',        desc: 'Tactical G-hook, engraved logo',         price: '₹199',   label: 'KEYCHAIN 3D'    },
+  { id: 1, name: 'Cup Holder Pro',     desc: 'Dual mount, fits all bottle sizes',  price: '₹699',   image: cupholderImg  },
+  { id: 2, name: 'Antenna Covers',     desc: '4-piece set, matte black finish',    price: '₹299',   image: antennaImg    },
+  { id: 3, name: 'Door Organizers',    desc: 'Magnetic, water-resistant fabric',   price: '₹899',   image: doorOrgImg    },
+  { id: 4, name: 'Tactical Gear Knob', desc: 'Billet aluminum, 5 finishes',        price: '₹1,299', image: gearKnobImg   },
+  { id: 5, name: 'Pedal Covers',       desc: 'Anti-slip rubber, universal fit',    price: '₹549',   image: pedalImg      },
+  { id: 6, name: 'Keychain Set',       desc: 'Tactical G-hook, engraved logo',     price: '₹199',   image: keychainImg   },
 ];
 
 const Accessories = () => {
@@ -87,10 +92,10 @@ const Accessories = () => {
           {ACCESSORIES.map(item => (
             <article key={item.id} className="acc__card">
               <div className="acc__card-visual">
-                <SplinePlaceholder
-                  label={item.label}
-                  description={item.name}
-                  height="200px"
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="acc__card-img"
                 />
               </div>
               <div className="acc__card-body">

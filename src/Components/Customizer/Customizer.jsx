@@ -1,14 +1,25 @@
-import { useState, useEffect } from 'react';
-import SplinePlaceholder from '../shared/SplinePlaceholder';
+import { useState, useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import JeepViewer from '../3d/JeepViewer';
 import '../../CSS_CODE/Customizer/Customizer.css';
 
+gsap.registerPlugin(ScrollTrigger);
+
+const NET_TEXTURES = {
+  Desert:         '/textures/camo-desert.jpg',
+  Jungle:         '/textures/camo-jungle.jpg',
+  Urban:          '/textures/camo-urban.jpg',
+  'Stealth Black':'/textures/camo-stealth.jpg',
+};
+
 const BODY_COLORS = [
-  { id: 'gunmetal', label: 'Gunmetal',       hex: '#2a2d32' },
-  { id: 'white',    label: 'Arctic White',   hex: '#f0f0f0' },
-  { id: 'olive',    label: 'Olive Drab',     hex: '#4A5D3A' },
-  { id: 'orange',   label: 'Blazing Orange', hex: '#FF6B1A' },
-  { id: 'sand',     label: 'Desert Sand',    hex: '#C4A882' },
-  { id: 'black',    label: 'Stealth Black',  hex: '#0A0A0B' },
+  { id: 'gunmetal', label: 'GUNMETAL',       hex: '#2a2d32', price: 0    },
+  { id: 'white',    label: 'ARCTIC WHITE',   hex: '#f0f0f0', price: 0    },
+  { id: 'olive',    label: 'TACTICAL OLIVE', hex: '#4A5D3A', price: 500  },
+  { id: 'orange',   label: 'DESERT AMBER',   hex: '#FF6B1A', price: 1000 },
+  { id: 'sand',     label: 'SAHARA SAND',    hex: '#C4A882', price: 500  },
+  { id: 'black',    label: 'STEALTH BLACK',  hex: '#0A0A0B', price: 0    },
 ];
 
 const NET_PATTERNS = ['Desert', 'Jungle', 'Urban', 'Stealth Black'];
@@ -24,19 +35,68 @@ const Customizer = () => {
   const [matColor,    setMatColor]    = useState('Persian Red');
   const [wheelSize,   setWheelSize]   = useState(18);
   const [totalPrice,  setTotalPrice]  = useState(BASE + NET_PRICE['Desert'] + MAT_PRICE['Persian Red']);
+  const [saved,       setSaved]       = useState(false);
 
   const activeBodyColor = BODY_COLORS.find(c => c.id === bodyColor);
+  const sectionRef  = useRef(null);
+  const headerRef   = useRef(null);
+  const leftPanelRef  = useRef(null);
+  const centerRef   = useRef(null);
+  const rightPanelRef = useRef(null);
 
   useEffect(() => {
-    setTotalPrice(BASE + NET_PRICE[netPattern] + MAT_PRICE[matColor]);
+    const bodyPremium = BODY_COLORS.find(c => c.id === bodyColor)?.price ?? 0;
+    setTotalPrice(BASE + bodyPremium + NET_PRICE[netPattern] + MAT_PRICE[matColor]);
   }, [bodyColor, netPattern, matColor, wheelSize]);
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const trig = { trigger: sectionRef.current, start: 'top 72%' };
+
+      gsap.from(headerRef.current.children, {
+        y: 40, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12,
+        scrollTrigger: trig,
+      });
+
+      gsap.from(leftPanelRef.current, {
+        x: -60, opacity: 0, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { ...trig, start: 'top 68%' },
+      });
+
+      gsap.from(centerRef.current, {
+        y: 50, opacity: 0, scale: 0.96, duration: 1, ease: 'power3.out',
+        scrollTrigger: { ...trig, start: 'top 70%' },
+      });
+
+      gsap.from(rightPanelRef.current, {
+        x: 60, opacity: 0, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { ...trig, start: 'top 68%' },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const handleSave = () => {
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2000);
+  };
+
+  const handleShare = () => {
+    const text = `My wheel.gear build:\nBody: ${activeBodyColor?.label}\nNet: ${netPattern}\nMat: ${matColor}\nWheel: ${wheelSize}"\nTotal: ₹${totalPrice.toLocaleString()}`;
+    if (navigator.share) {
+      navigator.share({ title: 'My wheel.gear Build', text });
+    } else {
+      navigator.clipboard.writeText(text);
+    }
+  };
+
   return (
-    <section id="customize" className="cust">
+    <section id="customize" className="cust" ref={sectionRef}>
       <div className="cust__container">
 
         {/* Top header */}
-        <div className="cust__header">
+        <div className="cust__header" ref={headerRef}>
           <span className="cust__section-label">[ 07 / CUSTOMIZE ]</span>
           <h2 className="cust__headline">
             BUILD YOUR{'\n'}
@@ -48,7 +108,7 @@ const Customizer = () => {
         <div className="cust__layout">
 
           {/* Left — Body Color */}
-          <div className="cust__panel">
+          <div className="cust__panel" ref={leftPanelRef}>
             <span className="cust__panel-title">BODY COLOR</span>
             <div className="cust__color-swatches">
               {BODY_COLORS.map(color => (
@@ -66,12 +126,21 @@ const Customizer = () => {
           </div>
 
           {/* Center — 3D + Wheel Slider */}
-          <div className="cust__center">
+          <div className="cust__center" ref={centerRef}>
             <div className="cust__spline-wrap">
-              <SplinePlaceholder
-                label="CUSTOMIZABLE JEEP"
-                description="Full interactive 3D customizer"
-                height="460px"
+              <JeepViewer
+                cameraPosition={[5, 1.5, 5]}
+                cameraFov={35}
+                initialPosition={[0, -0.8, 0]}
+                initialRotation={[0, 0.5, 0]}
+                initialScale={1.2}
+                autoRotate={true}
+                autoRotateSpeed={0.2}
+                showShadow={true}
+                bodyColor={activeBodyColor?.hex}
+                netTexture={NET_TEXTURES[netPattern]}
+                showNet={true}
+                wheelScale={1 + (wheelSize - 18) * 0.02}
               />
             </div>
             <div className="cust__wheel-slider">
@@ -95,7 +164,7 @@ const Customizer = () => {
           </div>
 
           {/* Right — Net + Mat + Price + CTA */}
-          <div className="cust__panel">
+          <div className="cust__panel" ref={rightPanelRef}>
 
             {/* Net pattern */}
             <div className="cust__option-group">
@@ -138,8 +207,10 @@ const Customizer = () => {
 
             {/* CTAs */}
             <div className="cust__actions">
-              <button className="cust__btn-save">SAVE BUILD →</button>
-              <button className="cust__btn-share">SHARE BUILD</button>
+              <button className="cust__btn-save" onClick={handleSave}>
+                {saved ? '✓ SAVED!' : 'SAVE BUILD →'}
+              </button>
+              <button className="cust__btn-share" onClick={handleShare}>SHARE BUILD</button>
             </div>
 
           </div>

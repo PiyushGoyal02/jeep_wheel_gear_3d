@@ -2,10 +2,45 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
-import SplinePlaceholder from '../shared/SplinePlaceholder';
+import JeepViewer from '../3d/JeepViewer';
+import camoImg from '../../project_images/camo_wheel_neet/Screenshot_2026-04-23_at_3.25.09_PM-removebg-preview.png';
+import persianImg from '../../project_images/PERSIAN_RED_MATS/Screenshot_2026-04-23_at_3.25.49_PM-removebg-preview.png';
 import '../../CSS_CODE/FeaturedProducts/FeaturedProducts.css';
 
 gsap.registerPlugin(ScrollTrigger);
+
+function TiltImage({ src, alt }) {
+  const imgRef = useRef(null);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    if (imgRef.current) {
+      imgRef.current.style.transition = 'none';
+      imgRef.current.style.transform =
+        `perspective(500px) rotateY(${x * 28}deg) rotateX(${-y * 28}deg) scale(1.08)`;
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (imgRef.current) {
+      imgRef.current.style.transition = 'transform 0.7s cubic-bezier(0.03, 0.98, 0.52, 0.99)';
+      imgRef.current.style.transform =
+        'perspective(500px) rotateY(0deg) rotateX(0deg) scale(1)';
+    }
+  };
+
+  return (
+    <div
+      className="fp__card-img-wrapper"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <img ref={imgRef} src={src} alt={alt} className="fp__card-image" />
+    </div>
+  );
+}
 
 const PRODUCTS = [
   {
@@ -14,8 +49,7 @@ const PRODUCTS = [
     name: 'CAMO WHEEL NET',
     desc: 'Army-grade camouflage net, UV-resistant, fits all wheel sizes from 15" to 26".',
     price: 'FROM ₹1,499',
-    splineLabel: 'CAMO NET 3D',
-    splineDesc: 'Rotating camo net reveal animation',
+    image: camoImg,
   },
   {
     id: 2,
@@ -23,8 +57,7 @@ const PRODUCTS = [
     name: 'PERSIAN RED MATS',
     desc: 'Premium handcrafted mats with rubberised anti-slip base. Machine washable.',
     price: 'FROM ₹2,999',
-    splineLabel: 'PERSIAN MATS 3D',
-    splineDesc: 'Top-down mat layout animation',
+    image: persianImg,
   },
   {
     id: 3,
@@ -32,8 +65,14 @@ const PRODUCTS = [
     name: 'PREMIUM ACCESSORIES',
     desc: 'Cup holders, antenna covers, door organizers and precision-engineered extras.',
     price: 'FROM ₹499',
-    splineLabel: 'ACCESSORIES 3D',
-    splineDesc: 'Accessory showcase animation',
+    viewer: {
+      cameraPosition: [3, 1.2, 4.5],
+      cameraFov: 36,
+      initialPosition: [0, -0.8, 0],
+      initialRotation: [0, 0.6, 0],
+      initialScale: 0.9,
+      autoRotateSpeed: 0.15,
+    },
   },
 ];
 
@@ -46,20 +85,19 @@ export default function FeaturedProducts() {
       const wrapper = sectionRef.current.querySelector('.fp__cards-wrapper');
       const cards = sectionRef.current.querySelectorAll('.fp__card');
 
-      ScrollTrigger.refresh();
-
-      const totalScroll = wrapper.scrollWidth - window.innerWidth + 96;
+      const getTotal = () => wrapper.scrollWidth - window.innerWidth + 96;
 
       gsap.to(wrapper, {
-        x: -totalScroll,
+        x: () => -getTotal(),
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: () => `+=${totalScroll}`,
+          end: () => `+=${getTotal()}`,
           scrub: 1,
           pin: true,
           anticipatePin: 1,
+          invalidateOnRefresh: true,
           onUpdate: (self) => setProgress(Math.round(self.progress * 100)),
         },
       });
@@ -75,7 +113,13 @@ export default function FeaturedProducts() {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    // Delay refresh so images and layout are fully settled
+    const t = setTimeout(() => ScrollTrigger.refresh(), 200);
+
+    return () => {
+      clearTimeout(t);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -114,13 +158,22 @@ export default function FeaturedProducts() {
                   {/* Tag badge */}
                   <span className="fp__card-tag">{product.tag}</span>
 
-                  {/* 3D Preview */}
+                  {/* Image or 3D Preview */}
                   <div className="fp__card-spline">
-                    <SplinePlaceholder
-                      label={product.splineLabel}
-                      description={product.splineDesc}
-                      height="280px"
-                    />
+                    {product.image ? (
+                      <TiltImage src={product.image} alt={product.name} />
+                    ) : (
+                      <JeepViewer
+                        cameraPosition={product.viewer.cameraPosition}
+                        cameraFov={product.viewer.cameraFov}
+                        initialPosition={product.viewer.initialPosition}
+                        initialRotation={product.viewer.initialRotation}
+                        initialScale={product.viewer.initialScale}
+                        autoRotate={true}
+                        autoRotateSpeed={product.viewer.autoRotateSpeed}
+                        showShadow={false}
+                      />
+                    )}
                   </div>
 
                   {/* Product info */}

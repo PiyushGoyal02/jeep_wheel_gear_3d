@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useMemo } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Sun, Droplets, Scissors, Target } from 'lucide-react';
-import SplinePlaceholder from '../shared/SplinePlaceholder';
+import JeepViewer from '../3d/JeepViewer';
 import '../../CSS_CODE/CamoNet/CamoNet.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -44,15 +44,31 @@ const STEPS = [
 ];
 
 const TERRAIN = [
-  { id: 'desert', label: 'Desert', color: '#C4A882' },
-  { id: 'jungle', label: 'Jungle', color: '#4A5D3A' },
-  { id: 'urban', label: 'Urban', color: '#5A5C62' },
+  { id: 'desert', label: 'Desert', color: '#C4A882', accentColor: '#C4A882', glow: 'rgba(196,168,130,0.18)' },
+  { id: 'jungle', label: 'Jungle', color: '#4A5D3A', accentColor: '#6B9B50', glow: 'rgba(74,93,58,0.20)'   },
+  { id: 'urban',  label: 'Urban',  color: '#5A5C62', accentColor: '#8BA0C0', glow: 'rgba(90,92,98,0.16)'   },
 ];
 
 export default function CamoNet() {
   const sectionRef = useRef(null);
   const stepsRef = useRef([]);
   const [activeTerrain, setActiveTerrain] = useState('desert');
+
+  const activeTData = TERRAIN.find((t) => t.id === activeTerrain);
+
+  // Stable object refs — prevent R3F / GSAP timeline from resetting on every render
+  const jeepProps = useMemo(() => ({
+    cameraPosition: [0, 1, 5],
+    initialPosition: [0, -0.8, 0],
+    initialRotation: [0, 0, 0],
+    scrollAnimation: {
+      start: 'top top',
+      end: 'bottom bottom',
+      toRotation: [0, Math.PI * 1.1, 0],
+      toPosition: [0, -0.8, 0],
+      toScale: 1.1,
+    },
+  }), []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -103,11 +119,24 @@ export default function CamoNet() {
   return (
     <section className="cn" id="camo-nets" ref={sectionRef}>
       <div className="cn__inner">
-        {/* Left sticky — Spline viewer */}
+        {/* Left sticky — scroll-synced 3D Jeep */}
         <div className="cn__left">
-          <SplinePlaceholder
-            label="JEEP REAR VIEW"
-            description="Scroll-sync camo net wrap animation"
+          {/* Terrain colour glow — animated behind the 3D model */}
+          <div
+            className="cn__terrain-glow"
+            style={{ backgroundColor: activeTData.color }}
+          />
+          <JeepViewer
+            cameraPosition={jeepProps.cameraPosition}
+            cameraFov={40}
+            initialPosition={jeepProps.initialPosition}
+            initialRotation={jeepProps.initialRotation}
+            initialScale={1}
+            autoRotate={false}
+            showShadow={true}
+            sectionId="camo-nets"
+            accentColor={activeTData.accentColor}
+            scrollAnimation={jeepProps.scrollAnimation}
           />
         </div>
 
@@ -152,7 +181,7 @@ export default function CamoNet() {
                       <button
                         key={t.id}
                         className={`cn__swatch${activeTerrain === t.id ? ' cn__swatch--active' : ''}`}
-                        style={{ '--swatch-color': t.color }}
+                        style={{ '--swatch-color': t.color, '--swatch-ring': t.accentColor }}
                         onClick={() => setActiveTerrain(t.id)}
                         aria-label={t.label}
                         title={t.label}

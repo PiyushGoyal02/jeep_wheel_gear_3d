@@ -2,17 +2,47 @@
    CSS VARIABLES
    ========================================= */
 :root {
-  --bg-primary: #0A0A0B;
+  /* ── Backgrounds ── */
+  --bg-primary:   #0A0A0B;
   --bg-secondary: #141519;
-  --accent-amber: #FF7A1A;
-  --accent-cyan: #00D4FF;
-  --text-primary: #F5F5F0;
+  --bg-tertiary:  #1a1c22;
+  --bg-elevated:  #1e2128;
+
+  /* ── Accent ── */
+  --accent-amber:      #FF7A1A;
+  --accent-amber-glow: rgba(255, 122, 26, 0.28);
+  --accent-amber-dim:  rgba(255, 122, 26, 0.10);
+  --accent-cyan:       #00D4FF;
+
+  /* ── Text ── */
+  --text-primary:   #F5F5F0;
   --text-secondary: #A0A0A5;
+  --text-tertiary:  #55555d;
+
+  /* ── Borders ── */
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --navbar-height: 72px;
-  --navbar-height-scrolled: 64px;
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-amber:  rgba(255, 122, 26, 0.28);
+
+  /* ── Typography ── */
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* ── Motion ── */
+  --ease-smooth:       cubic-bezier(0.4, 0, 0.2, 1);
   --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Layout ── */
+  --navbar-height:          72px;
+  --navbar-height-scrolled: 64px;
+  --container-max:   1400px;
+  --section-padding: 120px 48px;
 }
+
+/* Responsive section padding — every section using the var scales together */
+@media (max-width: 1024px) { :root { --section-padding: 96px 32px; } }
+@media (max-width: 768px)  { :root { --section-padding: 80px 24px; } }
+@media (max-width: 480px)  { :root { --section-padding: 64px 20px; } }
 
 /* =========================================
    GLOBAL SELECTION STYLE

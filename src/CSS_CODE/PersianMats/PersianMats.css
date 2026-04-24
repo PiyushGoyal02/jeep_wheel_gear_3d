@@ -148,9 +148,11 @@
 
 .persian-mats__spline-wrap {
   position: relative;
+  height: 560px;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
+  background: var(--bg-primary);
 }
 
 /* Floating badge */
@@ -181,18 +183,29 @@
 }
 
 @media (max-width: 768px) {
-  .persian-mats {
-    padding: 80px 24px;
-  }
-
   .persian-mats__container {
     flex-direction: column;
-    gap: 48px;
+    gap: 40px;
   }
 
   .persian-mats__left,
   .persian-mats__right {
     flex: unset;
     width: 100%;
+  }
+
+  .persian-mats__spline-wrap {
+    height: 380px;
+  }
+}
+
+@media (max-width: 480px) {
+  .persian-mats__spline-wrap {
+    height: 300px;
+  }
+
+  .persian-mats__swatch {
+    width: 48px;
+    height: 48px;
   }
 }

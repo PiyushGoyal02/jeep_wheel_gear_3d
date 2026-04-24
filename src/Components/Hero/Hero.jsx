@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-import SplinePlaceholder from '../shared/SplinePlaceholder';
+import JeepViewer from '../3d/JeepViewer';
 import HeroContent from './HeroContent';
 import '../../CSS_CODE/Hero/Hero.css';
 
@@ -69,10 +69,15 @@ export default function Hero() {
       <HeroContent />
 
       <div className="hero-3d-container">
-        <SplinePlaceholder
-          label="HERO JEEP"
-          description="3D Wrangler Rubicon — rotating idle animation"
-          height="100%"
+        <JeepViewer
+          cameraPosition={[5, 1.8, 5]}
+          cameraFov={30}
+          initialPosition={[0, -1.2, 0]}
+          initialRotation={[0, 0.6, 0]}
+          initialScale={1.1}
+          autoRotate={true}
+          autoRotateSpeed={0.12}
+          showShadow={true}
         />
         <div className="jeep-hud">
           <div className="hud-item hud-top-right">

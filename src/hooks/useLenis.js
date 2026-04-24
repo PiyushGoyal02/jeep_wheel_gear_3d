@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export const useLenis = () => {
   useEffect(() => {
@@ -9,16 +10,20 @@ export const useLenis = () => {
       smoothWheel: true,
     });
 
+    // Feed real rAF timestamps to Lenis so its velocity/delta is accurate
+    // then immediately notify ScrollTrigger of the new scroll position
+    lenis.on('scroll', ScrollTrigger.update);
+
+    let rafId;
     function raf(time) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-
-    const id = requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     return () => {
       lenis.destroy();
-      cancelAnimationFrame(id);
+      cancelAnimationFrame(rafId);
     };
   }, []);
 };

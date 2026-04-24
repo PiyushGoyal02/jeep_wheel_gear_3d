@@ -1,180 +1,670 @@
-/* ─── InstagramFeed ──────────────────────────────────────────── */
-.igf {
+/* ─── Instagram Feed Section ──────────────────────────────────── */
+.instagram-feed-section {
+  position: relative;
+  padding: 120px 48px;
   background: var(--bg-primary);
-  padding: var(--section-padding);
+  z-index: 2;
 }
 
-.igf__container {
-  max-width: var(--container-max);
+/* ── Header ──────────────────────────────────────────────────── */
+.ig-header {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 80px;
+}
+
+.ig-title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.ig-icon {
+  color: var(--accent-amber);
+  display: flex;
+  align-items: center;
+}
+
+.ig-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 48px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.ig-subtitle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ── Grid ────────────────────────────────────────────────────── */
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-/* Header */
-.igf__header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.igf__handle-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.igf__icon-wrap {
-  color: var(--accent-amber);
-  display: flex;
-  align-items: center;
-}
-
-.igf__handle {
-  font-family: var(--font-display);
-  font-size: clamp(20px, 3vw, 32px);
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.igf__follower-count {
-  font-family: var(--font-display);
-  font-size: 15px;
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-/* 3×3 Grid */
-.igf__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-}
-
-/* Individual post */
-.igf__post {
-  aspect-ratio: 1;
+.ig-post {
   position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.3s var(--ease-smooth);
+  display: block;
+  text-decoration: none;
+  transition: transform 0.4s var(--ease-smooth), border-color 0.3s ease;
+  border: 1px solid var(--border-subtle);
 }
 
-.igf__post:hover {
-  transform: scale(1.02);
-  z-index: 1;
+.ig-post:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-amber);
 }
 
-/* Placeholder label inside post */
-.igf__post-placeholder {
+.post-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Hover Overlay ───────────────────────────────────────────── */
+.ig-hover-overlay {
   position: absolute;
   inset: 0;
+  background: rgba(0, 0, 0, 0.65);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: rgba(255, 255, 255, 0.08);
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Hover overlay */
-.igf__overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.72);
   opacity: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
   transition: opacity 0.3s var(--ease-smooth);
-  /* Image scale effect via parent */
+  backdrop-filter: blur(4px);
+  z-index: 10;
 }
 
-.igf__post:hover .igf__overlay {
+.ig-post:hover .ig-hover-overlay {
   opacity: 1;
 }
 
-/* Subtle scale on the post bg on hover */
-.igf__post::before {
+.ig-stats {
+  display: flex;
+  gap: 32px;
+}
+
+.ig-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   POST 1: CAMO NET SHOWCASE
+   ══════════════════════════════════════════════════════════════ */
+.post-camo {
+  background:
+    linear-gradient(135deg, #4A5D3A 0%, #2D3E1F 50%, #1a2512 100%);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.post-camo::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: inherit;
-  transition: transform 0.4s var(--ease-smooth);
-  transform-origin: center;
-  z-index: -1;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0, transparent 18px,
+      rgba(0, 0, 0, 0.2) 18px, rgba(0, 0, 0, 0.2) 36px
+    );
+  opacity: 0.5;
 }
 
-.igf__post:hover::before {
-  transform: scale(1.05);
+.post-camo-text {
+  position: relative;
+  text-align: center;
+  z-index: 2;
 }
 
-.igf__overlay-heart {
+.post-line-1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(48px, 8vw, 72px);
+  color: var(--text-primary);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.post-line-2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(48px, 8vw, 72px);
   color: var(--accent-amber);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.post-badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: var(--accent-amber);
+  color: #000;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.post-corner-icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: var(--accent-amber);
+  opacity: 0.5;
+  z-index: 2;
+}
+
+.post-watermark {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 1px;
+  z-index: 2;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   POST 2: QUOTE CARD
+   ══════════════════════════════════════════════════════════════ */
+.post-quote {
+  background: #0A0A0B;
+  padding: 32px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.post-amber-glow {
+  position: absolute;
+  bottom: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255, 122, 26, 0.25) 0%, transparent 60%);
+  filter: blur(40px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.post-label-top {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+}
+
+.post-label-top.amber {
+  color: var(--accent-amber);
+}
+
+.post-quote-text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.quote-line-1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(18px, 2.5vw, 28px);
+  color: var(--text-primary);
+  font-style: italic;
+}
+
+.quote-line-2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(26px, 3.8vw, 40px);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
-.igf__overlay-caption {
+.quote-line-3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(28px, 4.2vw, 48px);
+  color: var(--accent-amber);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.post-signature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.sig-line {
+  width: 40px;
+  height: 2px;
+  background: var(--accent-amber);
+  flex-shrink: 0;
+}
+
+.sig-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   POST 3: STATS / MILESTONE
+   ══════════════════════════════════════════════════════════════ */
+.post-stats {
+  background: #141519;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.post-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+.post-stats .post-label-top {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.post-stat-number {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(64px, 12vw, 110px);
+  color: var(--accent-amber);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  z-index: 2;
+}
+
+.post-stat-label {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 1px;
+  letter-spacing: 3px;
   color: var(--text-primary);
-  text-align: center;
-  padding: 0 16px;
+  text-transform: uppercase;
+  margin-top: 10px;
+  position: relative;
+  z-index: 2;
 }
 
-/* CTA row */
-.igf__cta-row {
+.post-stats-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
   display: flex;
-  justify-content: center;
-  margin-top: 32px;
+  gap: 6px;
+  z-index: 2;
 }
 
-.igf__cta-btn {
-  display: inline-block;
-  border: 1px solid var(--border-amber);
-  background: transparent;
-  color: var(--accent-amber);
+.post-stats-dots span {
+  width: 8px;
+  height: 8px;
+  display: block;
+}
+
+.post-stats-vertical {
+  position: absolute;
+  bottom: 40px;
+  right: 14px;
   font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 1.5px;
-  padding: 14px 32px;
-  border-radius: 4px;
-  text-decoration: none;
-  transition: background 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--accent-amber);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  z-index: 2;
 }
 
-.igf__cta-btn:hover {
+/* ══════════════════════════════════════════════════════════════
+   POST 4: PATTERN ART
+   ══════════════════════════════════════════════════════════════ */
+.post-pattern {
+  background: repeating-linear-gradient(
+    45deg,
+    #4A5D3A 0px 20px,
+    #2D3E1F 20px 40px
+  );
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.post-pattern-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.post-corner-label {
+  position: absolute !important;
+  top: 20px;
+  left: 20px;
+  z-index: 3;
+}
+
+.post-pattern-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.pattern-line-1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(36px, 6.5vw, 52px);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+.pattern-line-2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 7.5vw, 60px);
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent-amber);
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  margin-top: 8px;
+}
+
+.post-pattern-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.post-pattern-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: block;
+}
+
+.post-pattern-dots span:nth-child(odd)  { background: var(--accent-amber); }
+.post-pattern-dots span:nth-child(even) { background: var(--text-primary); }
+
+/* ══════════════════════════════════════════════════════════════
+   POST 5: PERSIAN MATS
+   ══════════════════════════════════════════════════════════════ */
+.post-persian {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.post-persian-pattern {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, #B8860B 0%, transparent 15%),
+    radial-gradient(circle at 30% 30%, #8B1A1A 0%, transparent 18%),
+    radial-gradient(circle at 70% 30%, #8B1A1A 0%, transparent 18%),
+    radial-gradient(circle at 30% 70%, #8B1A1A 0%, transparent 18%),
+    radial-gradient(circle at 70% 70%, #8B1A1A 0%, transparent 18%),
+    radial-gradient(circle at 50% 20%, #B8860B 0%, transparent 10%),
+    radial-gradient(circle at 50% 80%, #B8860B 0%, transparent 10%),
+    radial-gradient(circle at 20% 50%, #B8860B 0%, transparent 10%),
+    radial-gradient(circle at 80% 50%, #B8860B 0%, transparent 10%),
+    #4A0E0E;
+}
+
+.post-persian-pattern::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg 10deg,
+      rgba(0, 0, 0, 0.12) 10deg 20deg
+    );
+}
+
+.post-persian-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, transparent 55%);
+}
+
+.post-price-tag {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent-amber);
+  background: rgba(0, 0, 0, 0.7);
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--accent-amber);
+  z-index: 2;
+}
+
+.post-persian-info {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  z-index: 2;
+}
+
+.persian-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(18px, 3vw, 24px);
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+
+.persian-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   POST 6: CTA / ORDER
+   ══════════════════════════════════════════════════════════════ */
+.post-cta {
   background: var(--accent-amber);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.post-cta-noise {
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(0, 0, 0, 0.28);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.post-cta-arrow {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  color: #000;
+  z-index: 2;
+}
+
+.post-cta-text {
+  position: relative;
+  z-index: 2;
+}
+
+.cta-line-1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 7.5vw, 60px);
+  color: #000;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.cta-line-2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(44px, 8.5vw, 68px);
+  color: #000;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin-top: 4px;
+}
+
+.post-cta-footer {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+}
+
+.post-cta-footer svg {
   color: #000;
 }
 
-/* ─── Responsive ─────────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .igf {
-    padding: 80px 24px;
-  }
+.cta-handle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #000;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
 
-  .igf__handle {
-    font-size: 18px;
-  }
+/* ── Follow Button ────────────────────────────────────────────── */
+.ig-cta-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
 
-  .igf__cta-btn {
-    font-size: 11px;
-    padding: 12px 20px;
+.ig-follow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 40px;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1.5px solid var(--accent-amber);
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s var(--ease-smooth);
+}
+
+.ig-follow-btn:hover {
+  background: var(--accent-amber);
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(255, 122, 26, 0.3);
+}
+
+.ig-follow-btn svg {
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.ig-follow-btn:hover svg:last-child {
+  transform: translate(2px, -2px);
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .ig-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 }
 
-@media (max-width: 480px) {
-  .igf__grid {
-    gap: 2px;
+@media (max-width: 600px) {
+  .instagram-feed-section {
+    padding: 80px 24px;
+  }
+
+  .ig-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .ig-header {
+    margin-bottom: 48px;
   }
 }

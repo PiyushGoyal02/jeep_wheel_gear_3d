@@ -1,6 +1,10 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../../CSS_CODE/Reviews/Reviews.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const REVIEWS = [
   {
@@ -78,6 +82,10 @@ const getCardStyle = (distance) => {
 const Reviews = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const intervalRef = useRef(null);
+  const sectionRef  = useRef(null);
+  const headerRef   = useRef(null);
+  const stackRef    = useRef(null);
+  const navRef      = useRef(null);
 
   const goNext = useCallback(() => {
     setActiveIndex(i => (i + 1) % REVIEWS.length);
@@ -100,12 +108,36 @@ const Reviews = () => {
     intervalRef.current = setInterval(goNext, 4000);
   };
 
+  /* Scroll entrance animation */
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const trig = { trigger: sectionRef.current, start: 'top 72%' };
+
+      gsap.from(headerRef.current.children, {
+        y: 40, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12,
+        scrollTrigger: trig,
+      });
+
+      gsap.from(stackRef.current, {
+        y: 60, opacity: 0, scale: 0.94, duration: 1, ease: 'power3.out',
+        scrollTrigger: { ...trig, start: 'top 68%' },
+      });
+
+      gsap.from(navRef.current, {
+        y: 30, opacity: 0, duration: 0.7, ease: 'power3.out',
+        scrollTrigger: { ...trig, start: 'top 62%' },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="reviews" className="reviews">
+    <section id="reviews" className="reviews" ref={sectionRef}>
       <div className="reviews__container">
 
         {/* Header */}
-        <div className="reviews__header">
+        <div className="reviews__header" ref={headerRef}>
           <span className="reviews__section-label">[ 11 / TESTIMONIALS ]</span>
           <h2 className="reviews__headline">
             THE TRIBE{'\n'}
@@ -116,6 +148,7 @@ const Reviews = () => {
         {/* Card stack */}
         <div
           className="reviews__stack"
+          ref={stackRef}
           onMouseEnter={pauseAutoplay}
           onMouseLeave={resumeAutoplay}
         >
@@ -162,7 +195,7 @@ const Reviews = () => {
         </div>
 
         {/* Navigation */}
-        <div className="reviews__nav">
+        <div className="reviews__nav" ref={navRef}>
           <button
             className="reviews__arrow"
             onClick={goPrev}

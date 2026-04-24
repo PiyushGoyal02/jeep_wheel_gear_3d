@@ -2,7 +2,7 @@ import { useRef, useState, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check } from 'lucide-react';
-import SplinePlaceholder from '../shared/SplinePlaceholder';
+import JeepViewer from '../3d/JeepViewer';
 import '../../CSS_CODE/PersianMats/PersianMats.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -108,10 +108,15 @@ const PersianMats = () => {
         {/* RIGHT */}
         <div className="persian-mats__right" ref={rightRef}>
           <div className="persian-mats__spline-wrap">
-            <SplinePlaceholder
-              label="CAR INTERIOR 3D"
-              description="Top-down Persian mat placement view"
-              height="560px"
+            <JeepViewer
+              cameraPosition={[3, 2.5, 3.5]}
+              cameraFov={42}
+              initialPosition={[0, -0.8, 0]}
+              initialRotation={[0, -0.4, 0]}
+              initialScale={1.1}
+              autoRotate={true}
+              autoRotateSpeed={0.08}
+              showShadow={true}
             />
             <div className="persian-mats__badge">HANDCRAFTED</div>
           </div>

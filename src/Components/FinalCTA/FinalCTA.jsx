@@ -1,6 +1,11 @@
+import { useEffect, useRef } from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SplinePlaceholder from '../shared/SplinePlaceholder';
 import '../../CSS_CODE/FinalCTA/FinalCTA.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 /* ── Custom WhatsApp SVG ── */
 const WhatsAppIcon = ({ size = 18 }) => (
@@ -10,8 +15,42 @@ const WhatsAppIcon = ({ size = 18 }) => (
 );
 
 export default function FinalCTA() {
+  const sectionRef  = useRef(null);
+  const pretitleRef = useRef(null);
+  const headingRef  = useRef(null);
+  const subtextRef  = useRef(null);
+  const buttonsRef  = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const trig = { trigger: sectionRef.current, start: 'top 72%' };
+
+      gsap.from(pretitleRef.current, {
+        y: -24, opacity: 0, duration: 0.6, ease: 'power3.out',
+        scrollTrigger: trig,
+      });
+
+      gsap.from(headingRef.current.children, {
+        y: 80, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.15,
+        scrollTrigger: { ...trig, start: 'top 70%' },
+      });
+
+      gsap.from(subtextRef.current, {
+        y: 30, opacity: 0, duration: 0.7, ease: 'power3.out',
+        scrollTrigger: { ...trig, start: 'top 65%' },
+      });
+
+      gsap.from(buttonsRef.current.children, {
+        y: 30, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.1,
+        scrollTrigger: { ...trig, start: 'top 62%' },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="order" className="fcta">
+    <section id="order" className="fcta" ref={sectionRef}>
       {/* Background SplinePlaceholder */}
       <div className="fcta__spline-bg" aria-hidden="true">
         <SplinePlaceholder label="FINAL CTA SCENE" description="Spline 3D scene renders here" />
@@ -25,18 +64,18 @@ export default function FinalCTA() {
 
       {/* Main content */}
       <div className="fcta__content">
-        <span className="fcta__pretitle">[ READY? ]</span>
+        <span className="fcta__pretitle" ref={pretitleRef}>[ READY? ]</span>
 
-        <h2 className="fcta__heading">
+        <h2 className="fcta__heading" ref={headingRef}>
           <span className="fcta__heading--solid">GEAR UP.</span>
           <span className="fcta__heading--outline">ROLL OUT.</span>
         </h2>
 
-        <p className="fcta__subtext">
+        <p className="fcta__subtext" ref={subtextRef}>
           Join 3,000+ tactical vehicle owners across India.
         </p>
 
-        <div className="fcta__buttons">
+        <div className="fcta__buttons" ref={buttonsRef}>
           {/* Primary CTA */}
           <a href="#products" className="fcta__btn fcta__btn--primary">
             START BUILDING
